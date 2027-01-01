@@ -1,0 +1,20 @@
+{
+ "id": "island-explorer",
+ "title": "Island Explorer",
+ "slug": "island-explorer",
+ "order": 15,
+ "tagline": "Chart and settle an unknown archipelago.",
+ "category": "Progression Universe",
+ "tags": [
+  "Adventure",
+  "Exploration"
+ ],
+ "version": "0.0.0",
+ "status": "planned",
+ "android_package": "com.baniantree.islandexplorer",
+ "platforms": [],
+ "languages": [
+  "en"
+ ],
+ "accessibility": []
+}
