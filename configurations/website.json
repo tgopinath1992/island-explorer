@@ -3,8 +3,8 @@
   "slug": "island-explorer",
   "name": "Island Explorer",
   "tagline": "Chart and settle an unknown archipelago.",
-  "description": "Chart and settle an unknown archipelago. You draw the map yourself, and the islands stay where you charted them.",
-  "overview": "Island Explorer is a planned game in the Progression Universe. Sail into the fog, chart islands, trade and build a route home. You climb step by step: a raft and one beach to a mapped ocean of islands. What makes it different: you draw the map yourself, and the islands stay where you charted them. The game has not been built yet, so there is nothing to play or download, and details may change.",
+  "description": "Sail into the fog and draw your own map. Settle islands, connect them with trade, and cross one unknown sea after another in 3D.",
+  "overview": "Tap the fog and your crew sets sail. Going round an island draws its coast on your paper map, and it stays there for ever. Settle it, and choose: a market earns more, a lighthouse speeds up your ship, a harbour helps every island trade. Dolphins, wrecks, messages in bottles and storms wait on the way. The raft becomes a sailing boat, then a two-master, then a tall ship, and new people come on board. When all islands are found, the stone arch opens to the next sea: misty, fiery, icy or lit by the moon. This is an early, small version in English. It runs in the browser and has not been tested on many phones yet.",
   "category": "Progression Universe",
   "alsoIn": [
     "Simulation",
@@ -16,13 +16,34 @@
     "progression"
   ],
   "coverImage": "/games/island-explorer/card.jpg",
-  "screenshots": [],
+  "screenshots": [
+    {
+      "src": "/games/island-explorer/screen-desktop.jpg",
+      "alt": "A red boat with its crew sails between clouds of fog near a settled island",
+      "kind": "desktop"
+    },
+    {
+      "src": "/games/island-explorer/screen-desktop-2.jpg",
+      "alt": "A blue two-master with four people on deck at a stone arch beside a misty island",
+      "kind": "desktop"
+    },
+    {
+      "src": "/games/island-explorer/screen-phone.jpg",
+      "alt": "A red boat with its crew sails between clouds of fog near a settled island, on a phone",
+      "kind": "phone"
+    },
+    {
+      "src": "/games/island-explorer/screen-phone-2.jpg",
+      "alt": "A blue two-master with four people on deck at a stone arch beside a misty island, on a phone",
+      "kind": "phone"
+    }
+  ],
   "trailerUrl": null,
-  "gameUrl": null,
+  "gameUrl": "https://island-explorer-web.vercel.app",
   "googlePlayUrl": null,
   "appStoreUrl": null,
   "sourceUrl": "https://github.com/tgopinath1992/island-explorer",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "updatedDate": "2027-01-02",
   "playerMode": [
     "single"
@@ -32,7 +53,7 @@
   "difficulty": "Easy",
   "difficultyLevels": [],
   "featured": false,
-  "status": "coming-soon",
+  "status": "beta",
   "forKids": true,
   "ageRange": "7+",
   "devices": [
@@ -42,15 +63,33 @@
     "Desktop"
   ],
   "features": [
-    "Draw the map yourself as you sail",
-    "Islands stay where you charted them",
-    "Trade and build a route home",
-    "From a raft to an ocean of islands"
+    "Real 3D: drag to turn the view, pinch or scroll to come closer",
+    "You draw the map by sailing round each island",
+    "Six people with their own look and job",
+    "Five kinds of sea with 13 goods to trade",
+    "Five ships from raft to tall ship",
+    "An autopilot you can switch on and off, and 1×, 2× and 4× speed",
+    "Saves on your device, with no login"
   ],
   "howToPlay": [
-    "Sail into the fog, chart islands, trade and build a route home.",
-    "A raft and one beach to a mapped ocean of islands.",
-    "You draw the map yourself, and the islands stay where you charted them."
+    "Tap the fog, or a dot on the map, to set the course.",
+    "Tap to row faster while you go round a place. Drag to turn the view.",
+    "Settle islands and choose what the people build.",
+    "Tap the storm cloud three times to calm it.",
+    "When all islands are found, sail through the stone arch."
   ],
-  "accent": "#2FC4B2"
+  "accent": "#2FC4B2",
+  "iconImage": "/games/island-explorer/icon.jpg",
+  "supportUrl": "https://github.com/tgopinath1992/island-explorer/issues/new/choose",
+  "privacyUrl": "/privacy",
+  "releaseDate": "2027-01-02",
+  "releaseNotes": [
+    "First playable version, small on purpose."
+  ],
+  "accessibility": [
+    "Keyboard play",
+    "Less movement",
+    "High contrast",
+    "Larger text"
+  ]
 }
