@@ -86,6 +86,9 @@ func test_pace() -> void:
 	var t := 0.0
 	var trip := 0.0
 	var times: Array = [0.0]
+	var goal := 25.0
+	var was := g.income()
+	var jump := 0.0
 	g.charted.connect(func(_p: Vector2i, _w: String, _r: float) -> void: times.append(-1.0))
 	while t < 3600.0:
 		t += 0.5
@@ -99,6 +102,14 @@ func test_pace() -> void:
 			g.row()
 		if not g.storm.is_empty():
 			g.calm()
+		# Goals pay about a minute of income, as on the screen.
+		if t > goal:
+			goal += 28.0
+			g.wallet.add("coins", maxf(g.worth(), 0.5) * 60.0)
+		if fmod(t, 30.0) == 0.0:
+			if g.sea == 0:
+				jump = maxf(jump, g.income() / was)
+			was = g.income()
 		for p in g.found():
 			if not g.homes.has(p) and g.wallet.get_amount("coins") >= g.settle_cost():
 				g.settle(p, g.best_job())
@@ -115,4 +126,6 @@ func test_pace() -> void:
 		gap = maxf(gap, times[i] - times[i - 1])
 	print("     seas at minutes ", at, " longest wait ", roundi(gap), " s")
 	ok(at.size() >= 4 and at[0] > 2.5 and at[0] < 9.0, "first sea in a good time")
-	ok(gap < 90.0, "never stuck")
+	ok(gap < 60.0, "never stuck")
+	ok(jump < 12.0, "grows step by step, not all at once: %.1f" % jump)
+	ok(at.size() >= 8 and at[-1] - at[-2] < 8.0, "later seas do not drag")

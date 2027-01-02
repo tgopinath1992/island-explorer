@@ -97,6 +97,10 @@ func _open() -> void:
 	there = true
 	storm = {}
 
+## Coins are worth less in every new sea: people there earn and ask for more.
+func scale() -> float:
+	return pow(float(cfg.price_growth), sea)
+
 func bonus() -> float:
 	return pow(1.0 + float(cfg.bonus), sea)
 
@@ -119,28 +123,28 @@ func row_power() -> float:
 	return (float(cfg.tap) + float(upgrades.defs.oars.add) * upgrades.level("oars")) * bonus() + sail_power() * 0.35
 
 func settle_cost() -> float:
-	return float(cfg.settle_cost) * pow(float(cfg.settle_growth), homes.size()) * pow(float(cfg.price_growth), sea)
+	return float(cfg.settle_cost) * pow(float(cfg.settle_growth), homes.size()) * scale()
 
 func level_cost(p: Vector2i) -> float:
-	return float(cfg.settle_cost) * 0.5 * pow(float(cfg.settle_growth), homes[p].n) * pow(float(cfg.level_growth), homes[p].level) * pow(float(cfg.price_growth), sea)
+	return float(cfg.settle_cost) * 0.5 * pow(float(cfg.settle_growth), homes[p].n) * pow(float(cfg.level_growth), homes[p].level) * scale()
 
 func earns(p: Vector2i) -> float:
 	var h: Dictionary = homes[p]
 	@warning_ignore("integer_division")
-	return float(cfg.isle_power) * pow(float(cfg.isle_growth), h.n) * h.level * pow(2.0, int(h.level) / 10) * (float(cfg.jobs.market) if h.job == "market" else 1.0) * bonus() * 1.5
+	return float(cfg.isle_power) * pow(float(cfg.isle_growth), h.n) * h.level * pow(2.0, int(h.level) / 10) * (float(cfg.jobs.market) if h.job == "market" else 1.0) * scale()
 
 ## Trade boats run between islands. Every harbour makes all trade better.
 func trade() -> float:
 	return 1.0 + maxi(homes.size() - 1, 0) * (0.08 + float(cfg.jobs.harbour) * job_count("harbour") * 0.5)
 
 func income() -> float:
-	var s := 0.4 * bonus()
+	var s := float(cfg.home) * scale()
 	for p in homes:
 		s += earns(p)
 	return s * trade()
 
 func worth() -> float:
-	return income() + sail_power()
+	return income()
 
 ## Places under fog next to the map.
 func edge() -> Array:
@@ -176,6 +180,11 @@ func go(p: Vector2i) -> bool:
 
 ## The autopilot's next place: near the boat and near home.
 func next_place() -> Vector2i:
+	if map.size() == 1:
+		# The gulls show the way to the first island.
+		for q: Vector2i in edge():
+			if world[q] == "isle":
+				return q
 	var best := target
 	var low := INF
 	for q: Vector2i in edge():
@@ -213,7 +222,7 @@ func _chart(v: float) -> void:
 func row() -> float:
 	var v := row_power()
 	_chart(v)
-	wallet.add("coins", v * 0.3)
+	wallet.add("coins", worth() * 0.2)
 	stats.add("strokes")
 	return v
 

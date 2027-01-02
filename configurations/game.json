@@ -1,9 +1,9 @@
 {
  "radius": 3,
  "islands": 8,
- "work": 60,
- "ring_growth": 1.9,
- "sea_growth": 75,
+ "work": 20,
+ "ring_growth": 4,
+ "sea_growth": 150,
  "tap": 1.0,
  "bonus": 0.9,
  "seas": [
@@ -79,10 +79,10 @@
   "harbour": 0.22
  },
  "settle_cost": 30.0,
- "settle_growth": 3.1,
- "level_growth": 1.17,
- "isle_power": 1.0,
- "isle_growth": 2.35,
+ "settle_growth": 2.8,
+ "level_growth": 1.25,
+ "isle_power": 0.2,
+ "isle_growth": 1.9,
  "upgrades": [
   {
    "id": "oars",
@@ -204,6 +204,7 @@
    "goal": 1
   }
  ],
- "sea_bend": 0.7,
- "price_growth": 8
+ "sea_bend": 0.8,
+ "price_growth": 100,
+ "home": 1.0
 }
