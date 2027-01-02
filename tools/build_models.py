@@ -9,50 +9,10 @@ free = lambda n, ao=.6: Model(n, ground=False, ao=ao)
 mix = lambda a, b, t: tuple(x + (y - x) * min(max(t, 0), 1) for x, y in zip(lin(a), lin(b)))
 
 # ---- six people, each one different ----
-def human(name, skin, hair, top, pants, tall=1.0, wide=1.0, style='short', skirt=None, belt='#6a4428', shoes='#5a3a24', sleeve=None, extra=None):
-    """A person about 1.55 high. Right hand is at (0.4, 0.62, 0.16)."""
-    m = Model(name); w = wide
-    for k in (-1, 1):
-        j = leg(k, .56); m.tube([(.12 * k * w, .58, 0), (.125 * k * w, .32, .01), (.125 * k * w, .1, 0)], [.115 * w, .095, .08], pants, n=10, joint=j); m.ball((.095, .075, .16), (.13 * k * w, .07, .05), shoes, joint=j)
-        a = leg(-k * .8, .98); m.tube([(.24 * k * w, 1.0, 0), (.35 * k * w, .82, .03), (.39 * k * w, .66, .12)], [.085, .075, .06], sleeve or top, n=9, joint=a); m.ball((.07, .075, .075), (.4 * k * w, .6, .16), skin, joint=a)
-    m.blob([((0, .62, 0), (.22 * w, .14, .17 * w), pants), ((0, .8, .01), (.22 * w, .2, .17 * w), top), ((0, .97, 0), (.24 * w, .12, .15), top)], voxel=.04, ratio=.5, edge=.15); m.cyl(.225 * w, .05, (0, .64, 0), belt, n=18, sz=.82, bevel=.01); m.ball((.04, .035, .02), (0, .665, .19 * w), '#ffd24a', mat=METAL)
-    if skirt: m.cyl(.34 * w, .42, (0, .26, 0), skirt, top=.21 * w, n=20, sz=.9)
-    m.cyl(.07, .12, (0, 1.05, 0), skin, n=10); h = 1.32
-    m.ball((.235, .25, .235), (0, h, 0), skin, n=3); m.ball((.035, .035, .04), (0, h - .02, .235), skin, n=2); [m.ball((.03, .05, .04), (.235 * k, h - .01, 0), skin, n=1) for k in (-1, 1)]
-    for k in (-1, 1): m.ball((.04, .048, .02), (.085 * k, h + .035, .205), '#ffffff', mat=SHINY); m.ball((.027, .035, .02), (.083 * k, h + .033, .217), '#2a1a14', mat=SHINY); m.ball(.009, (.092 * k, h + .047, .236), '#ffffff', mat=GLOW, n=1); m.ball((.04, .01, .015), (.085 * k, h + .105, .212), hair, r=(0, 0, -10 * k), n=1); m.ball((.04, .03, .02), (.13 * k, h - .06, .185), mix(skin, '#ff6a5a', .35), n=1)
-    m.tube([(-.055, h - .095, .212), (0, h - .115, .22), (.055, h - .095, .212)], .011, '#8a2a24', n=5)
-    if style != 'bald': m.ball((.25, .22, .25), (0, h + .055, -.03), hair, n=3, cut=.12); m.ball((.243, .25, .15), (0, h + .0, -.115), hair, n=2)
-    if style in ('short', 'boy'): [m.ball((.07, .05, .06), (x, h + .2, .15), hair, r=(20, 0, x * 120), n=1) for x in (-.12, -.04, .04, .12)]
-    if style == 'braid': m.ball((.23, .06, .1), (0, h + .17, .15), hair, r=(24, 0, 8)); [m.ball((.075 - .006 * i, .08, .07), (.03 * Si(i * 3), h - .1 - i * .11, -.24 - .02 * i), hair) for i in range(5)]; m.ring(.045, .02, (0, h - .62, -.33), '#ff5a4a', r=(90, 0, 0), n=10, m=5)
-    if style == 'bun': m.ball(.13, (0, h + .2, -.2), hair); m.ball((.23, .07, .12), (0, h + .16, .13), hair, r=(28, 0, 0)); m.ring(.07, .02, (0, h + .16, -.15), '#ffd24a', r=(50, 0, 0), n=12, m=5)
-    if style == 'curly': [m.ball(.1, (.21 * C(i * 2.4) * q, h + .2 - .02 * i * (1 - q), .2 * Si(i * 2.4) * q - .04), hair, n=2) for i in range(14) for q in (.55 + .035 * i,)]
-    if style == 'long': m.ball((.23, .07, .1), (0, h + .17, .14), hair, r=(24, 0, -8)); m.blob([((0, h - .1, -.16), (.24, .3, .12), hair), ((0, h - .32, -.17), (.2, .2, .09), hair)], voxel=.04, ratio=.5)
-    extra and extra(m, h)
-    for i, (pv, pf, col, mat, j, sh) in enumerate(m.parts):
-        for v in pv: v.y *= tall
-        m.parts[i] = (pv, pf, col, mat, (j[0], j[1], j[2] * tall, j[3]) if j else None, sh)
-    return m
-def captain(m, h):
-    m.ball((.27, .1, .25), (0, h + .17, -.01), '#1f4a6a', cut=-.1); [m.poly([(-.3, 0), (0, .17), (.3, 0), (0, -.02)], .04, (0, h + .2, 0), '#1f4a6a', r=(a[0], a[1], 0), bevel=.015) or 1 for a in ((-16, 0), (-16, 130), (-16, 230))]; m.ball((.05, .05, .02), (0, h + .27, .1), '#ffd24a', mat=METAL)
-    for k in (-1, 1): m.box((.07, .34, .03), (.1 * k, .64, .165), '#ffd88a', bevel=.01, r=(-4, 0, 0))
-    m.tube([(.38, .6, .18), (.38, .62, .36)], [.035, .045], '#c8963a', n=10, mat=METAL, joint=leg(-.8, .98))
-human('captain', '#c98a5a', '#3a1a10', '#1f9a98', '#3a3a5a', style='braid', shoes='#3a241a', extra=captain)
-def old(m, h):
-    m.blob([((0, h - .16, .15), (.17, .12, .09), '#f4f2ec'), ((0, h - .3, .15), (.12, .14, .08), '#f4f2ec'), ((0, h - .42, .14), (.06, .08, .05), '#f4f2ec')], voxel=.035, ratio=.5); [m.ring(.062, .012, (.085 * k, h + .035, .235), '#c8963a', n=14, m=5, mat=METAL) for k in (-1, 1)]
-    m.ball((.26, .13, .26), (0, h + .17, -.02), '#a83a2a', cut=-.1); m.ball(.05, (0, h + .31, -.02), '#ffd88a'); m.box((.3, .2, .02), (.2, .56, .22), '#f2e2b8', bevel=.01, r=(-30, 0, 0)); m.cyl(.03, .32, (.36, .58, .2), '#e8cf98', r=(0, 0, 90), n=8)
-human('navigator', '#f0c8a4', '#e8e6e0', '#6a4a8a', '#5a5048', tall=.96, wide=1.05, style='short', extra=old)
-def cook(m, h):
-    m.box((.34, .44, .04), (0, .4, .2), '#ffffff', bevel=.03); m.cyl(.2, .14, (0, h + .17, 0), '#ffffff', n=16); m.ball((.25, .13, .25), (0, h + .36, 0), '#ffffff', lumps=.14)
-    [m.ball((.08, .03, .03), (.06 * k, h - .06, .235), '#2a1a14', r=(0, 0, -14 * k)) for k in (-1, 1)]; j = leg(-.8, .98); m.cyl(.02, .4, (.47, .5, .2), '#8a5a34', n=6, joint=j); m.ball((.07, .05, .07), (.47, .92, .2), '#9aa4b0', mat=METAL, joint=j)
-human('cook', '#8a5432', '#1f1410', '#e8903a', '#4a5a6a', tall=.97, wide=1.32, style='short', extra=cook)
-def builder(m, h):
-    m.ring(.235, .03, (0, h + .12, -.01), '#ffb02a', r=(80, 0, 0), n=20, m=6); j = leg(-.8, .98); m.cyl(.022, .42, (.44, .48, .18), '#a87440', n=7, joint=j); m.box((.24, .1, .1), (.44, .88, .18), '#8a94a4', bevel=.02, mat=METAL, joint=j); m.box((.14, .1, .05), (-.16, .58, .18), '#8a5a2e', bevel=.02)
-human('builder', '#5a3420', '#1a100c', '#d84a3a', '#3a5a8a', tall=1.1, wide=1.08, style='curly', extra=builder)
-def boy(m, h): straw2(m, h); j = leg(-.8, .98); m.tube([(.4, .5, .1), (.42, .9, .3), (.44, 1.5, .6)], [.018, .014, .006], '#8a5a2e', n=6, joint=j); m.tube([(.44, 1.5, .6), (.44, 1.0, .72)], .004, '#ffffff', n=3, joint=j); m.ball((.04, .07, .025), (.44, .95, .72), '#ff8a3a', joint=j)
-def straw2(m, h): m.cyl(.38, .035, (0, h + .13, -.01), '#e8c66a', n=22, bevel=.015, r=(-6, 0, 0)); m.ball((.24, .17, .24), (0, h + .14, -.02), '#f0d684', cut=0.0); m.ring(.235, .022, (0, h + .17, -.02), '#2f9a8a', r=(84, 0, 0), n=20, m=6)
-human('fisher', '#e0a878', '#8a4a1e', '#ffe06a', '#3a9ac0', tall=.76, wide=.95, style='boy', shoes='#e0a878', extra=boy)
-def trader(m, h): m.tube([(.2, 1.06, .1), (-.02, .86, .2), (-.22, .66, .14)], [.07, .09, .08], '#ffc03a', n=8); m.ball((.02, .02, .01), (0, h + .09, .225), '#d8201a', n=1); [m.ball(.022, (.245 * k, h - .08, .02), '#ffd24a', mat=METAL, n=1) for k in (-1, 1)]; j = leg(-.8, .98); m.cyl(.14, .15, (.46, .56, .2), '#c8934a', top=.19, n=14, joint=j); [m.ball(.07, (.46 + .08 * C(i * 2.1), .74, .2 + .08 * Si(i * 2.1)), c, joint=j, mat=SHINY) for i, c in enumerate(('#ff5a3a', '#ffb02a', '#8ad03a'))]
-human('trader', '#a8683e', '#140c0a', '#b8286a', '#b8286a', style='bun', skirt=('#8a1a50', '#e04a8a'), belt='#ffc03a', extra=trader)
+def rod(m): m.tube([(.42, .3, .1), (.46, 1.0, .3), (.48, 1.7, .6)], [.016, .012, .007], WOOD if 'WOOD' in globals() else '#a86a3c', joint=HAND)
+human('captain', '#c98a5a', '#3a1a10', '#1f9a98', '#3a3a5a', 'tail', hat='cap', hatc='#1f4a8a'); human('navigator', '#f0c8a4', '#e8e6e0', '#6a4a8a', '#5a5048', hat='cap', hatc='#c0392b', beard='#e8e6e0')
+human('cook', '#8a5432', '#1f1410', '#e8903a', '#4a5a6a', hat='chef', apron='#ffffff', wide=1.2); human('builder', '#7a4628', '#140c0a', '#d8402a', '#3a5a9a', 'curly', hat='band')
+human('fisher', '#e0a878', '#8a4a1e', '#ffe06a', '#3a9ac0', hat='straw', hold=rod, tall=.8); human('trader', '#a8683e', '#140c0a', '#b8286a', '#b8286a', 'bun', skirt=True)
 
 # ---- islands: a height for every point, painted by height ----
 def isle(name, seed, sand, low, high, peak, tall=1.5, rock='#8a8078', wide=1.75, holes=0, bump=.22, ledge=None):

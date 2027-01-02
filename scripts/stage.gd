@@ -176,7 +176,7 @@ func _scene(real: float) -> void:
 	_places(real)
 	_boat(real)
 	_traders()
-	for i in 5:
+	for i in 2:
 		var a := _clock * (0.3 + 0.03 * i) + i * 1.3
 		put("gull", target + Vector3(sin(a) * (3.0 + i * 0.7), 3.0 + 0.3 * sin(_clock + i), cos(a) * (3.0 + i * 0.7)), a + PI * 0.5, 0.6, Color(_clock * 2.6 + i, 0.8 + 0.2 * sin(_clock + i), 0, 0))
 

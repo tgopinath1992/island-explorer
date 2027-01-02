@@ -22,7 +22,7 @@ void vertex() {
 }
 void fragment() {
 	float up = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 2.5);
-	float net = smoothstep(0.86, 0.98, cell(at * 0.8)) * 0.1;
+	float net = smoothstep(0.86, 0.98, cell(at * 0.8)) * 0.035;
 	ALBEDO = mix(deep, shine, clamp(up + net + (wave(at) * 0.5 + 0.2) * 0.14, 0.0, 1.0));
 	ROUGHNESS = 0.16;
 	SPECULAR = 0.55;
