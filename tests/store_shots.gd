@@ -32,7 +32,6 @@ func _ready() -> void:
 
 func scene(i: int) -> void:
 	var g: IslandGame = main.game
-	main.auto = i == 0
 	g.from_dict({"start": [7, 12, 3, 21, 5, 7][i]})
 	for k in [0, 0, 1, 2, 4, 0][i]:
 		for p in g.world:

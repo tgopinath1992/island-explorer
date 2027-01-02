@@ -178,7 +178,7 @@ func go(p: Vector2i) -> bool:
 	there = false
 	return true
 
-## The autopilot's next place: near the boat and near home.
+## The next place for the Space key and the tests: near the boat and near home.
 func next_place() -> Vector2i:
 	if map.size() == 1:
 		# The gulls show the way to the first island.
