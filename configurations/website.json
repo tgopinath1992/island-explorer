@@ -4,7 +4,7 @@
   "name": "Island Explorer",
   "tagline": "Chart and settle an unknown archipelago.",
   "description": "Sail into the fog and draw your own map. Settle islands, connect them with trade, and cross one unknown sea after another in 3D.",
-  "overview": "Tap the fog and your crew sets sail. Going round an island draws its coast on your paper map, and it stays there for ever. Settle it, and choose: a market earns more, a lighthouse speeds up your ship, a harbour helps every island trade. Dolphins, wrecks, messages in bottles and storms wait on the way. The raft becomes a sailing boat, then a two-master, then a tall ship, and new people come on board. When all islands are found, the stone arch opens to the next sea: misty, fiery, icy or lit by the moon. This is an early, small version in English. It runs in the browser and has not been tested on many phones yet.",
+  "overview": "Tap the fog and your crew sets sail. Going round an island draws its coast on your paper map, and it stays there for ever. Settle it, and choose: a market earns more, a lighthouse speeds up your ship, a harbour helps every island trade. Dolphins, wrecks, messages in bottles and storms wait on the way. The raft becomes a sailing boat, then a two-master, then a tall ship, and new people come on board. When all islands are found, the stone arch opens to the next sea: misty, fiery, icy or lit by the moon. It runs in the browser and has not been tested on many phones yet. It runs in the browser and has not been tested on many phones yet.",
   "category": "Progression Universe",
   "alsoIn": [
     "Simulation",
@@ -53,7 +53,7 @@
   "difficulty": "Easy",
   "difficultyLevels": [],
   "featured": false,
-  "status": "beta",
+  "status": "live",
   "forKids": true,
   "ageRange": "7+",
   "devices": [
