@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.1.2 - 2027-01-02
+You play by hand now: the Auto button is gone. Everything you buy still works for you. The speed button stays.
+
 ## 0.1.1 - 2027-01-02
 Simpler people on board and on the islands, and a calmer sea.
 

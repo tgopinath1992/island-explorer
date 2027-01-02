@@ -10,7 +10,6 @@ var _where: PanelContainer
 var _name: Label
 var _step: Label
 var _hint: Label
-var _turns := 0
 
 func _ready() -> void:
 	tabs = ["ship", "isles", "chart", "more"]
@@ -130,27 +129,6 @@ func _ask_leave() -> void:
 
 func _worth() -> float:
 	return game.worth()
-
-func _auto() -> void:
-	_turns += 1
-	if not game.storm.is_empty() and float(game.storm.t) > 1.6:
-		view._thunder = 1.0
-		game.calm()
-	if not game.is_busy() and not game.edge().is_empty():
-		game.go(game.next_place())
-	elif game.there and game.is_busy() and _turns % 3 == 0:
-		game.row()
-		view.row_bits()
-	for p: Vector2i in game.found():
-		if not game.homes.has(p) and game.settle(p, game.best_job()):
-			break
-	for i in 3:
-		game.help_buy(0.75)
-
-func _big() -> Callable:
-	if game.is_done():
-		return func() -> void: game.sail_on()
-	return Callable()
 
 func _make_hud() -> void:
 	_money = dark_panel()

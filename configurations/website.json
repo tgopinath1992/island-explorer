@@ -43,7 +43,7 @@
   "googlePlayUrl": null,
   "appStoreUrl": null,
   "sourceUrl": "https://github.com/tgopinath1992/island-explorer",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "updatedDate": "2027-01-02",
   "playerMode": [
     "single"
@@ -68,7 +68,7 @@
     "Six people with their own look and job",
     "Five kinds of sea with 13 goods to trade",
     "Five ships from raft to tall ship",
-    "An autopilot you can switch on and off, and 1×, 2× and 4× speed",
+    "1×, 2× and 4× speed",
     "Saves on your device, with no login"
   ],
   "howToPlay": [
@@ -84,6 +84,7 @@
   "privacyUrl": "/privacy",
   "releaseDate": "2027-01-02",
   "releaseNotes": [
+    "You play by hand now: the Auto button is gone. Everything you buy still works for you. The speed button stays.",
     "Simpler people on board and on the islands, and a calmer sea.",
     "First playable version, small on purpose."
   ],

@@ -6,6 +6,8 @@ func _ready() -> void:
 	await get_tree().process_frame
 	main.game.wallet.add("coins", 3e5)
 	for i in 9000:
+		if i % 4 == 0:
+			play(main)
 		main._process(0.1)
 		main.view._process(0.1)
 		if i % 2 == 0:
@@ -17,14 +19,13 @@ func _ready() -> void:
 	main._queue.clear()
 	main.close_popup()
 	print("     ", main.game.stats.values, " goals ", main.goals.number)
-	var ok := check(main.game.sea > 0 and main.game.stats.value("buys") > 5 and main.goals.number > 1 and main.game.stats.value("settled") > 2, "autopilot")
+	var ok := check(main.game.sea > 0 and main.game.stats.value("buys") > 5 and main.goals.number > 1 and main.game.stats.value("settled") > 2, "steady play")
 	main.air._gift = {}
 	main.air.bring_gift()
 	ok = check(ok and main.air.touch(main.air.gift_place()), "gift")
 	main.set_speed(4)
 	main.set_speed(1)
 	# By hand: set a course, row round the place, settle an island, ride out a storm, leave.
-	main.auto = false
 	main.game.from_dict({"start": 7})
 	main.view.enter()
 	main.game._wait = 999.0
@@ -113,3 +114,21 @@ func check(good: bool, what: String) -> bool:
 func tap(main: BTShell, at: Vector2) -> void:
 	main.view.press(at)
 	main.view.release(at)
+
+## A steady player: one small step at a time, only things a player can do.
+func play(main: BTShell) -> void:
+	var g: IslandGame = main.game
+	if not g.storm.is_empty():
+		g.calm()
+	if not g.is_busy() and not g.edge().is_empty():
+		g.go(g.next_place())
+	elif g.there and g.is_busy():
+		g.row()
+	for p: Vector2i in g.found():
+		if not g.homes.has(p) and g.settle(p, g.best_job()):
+			break
+	g.help_buy(0.75)
+	if g.is_done():
+		g.sail_on()
+	if main.goals.is_done():
+		main.take_goal()
